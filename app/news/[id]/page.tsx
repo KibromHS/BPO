@@ -11,8 +11,20 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Loader2 } from "lucide-react";
+import { Loader2, Truck } from "lucide-react";
 import Image from "next/image";
+
+// Helper function to get default news image based on category
+const getDefaultNewsImage = (category: string): string => {
+  const categoryMap: Record<string, string> = {
+    "Company News": "/images/news-dispatch.svg",
+    "Product Update": "/images/news-update.svg",
+    "Achievement": "/images/news-achievement.svg",
+    "Partnership": "/images/news-fleet.svg",
+    "Financial": "/images/news-operations.svg",
+  };
+  return categoryMap[category] || "/images/news-dispatch.svg";
+};
 
 interface NewsArticle {
   id: string;
@@ -76,17 +88,15 @@ export default function NewsArticlePage() {
   return (
     <div className="flex flex-col min-h-[calc(100vh-120px)] items-center justify-center p-4 bg-gray-100 dark:bg-gray-900">
       <Card className="w-full max-w-4xl">
-        {article.image && (
-          <div className="relative w-full h-64 md:h-80 lg:h-96 overflow-hidden rounded-t-lg">
-            <Image
-              src={article.image || "/placeholder.svg"}
-              alt={article.title}
-              layout="fill"
-              objectFit="cover"
-              className="object-center"
-            />
-          </div>
-        )}
+        <div className="relative w-full h-64 md:h-80 lg:h-96 overflow-hidden rounded-t-lg bg-slate-200 dark:bg-slate-700">
+          <Image
+            src={article.image || getDefaultNewsImage(article.category)}
+            alt={article.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1024px"
+          />
+        </div>
         <CardHeader>
           <CardTitle className="text-4xl font-bold leading-tight">
             {article.title}

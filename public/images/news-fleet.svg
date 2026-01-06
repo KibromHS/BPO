@@ -1,0 +1,82 @@
+<svg width="600" height="400" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="600" height="400" fill="url(#gradient2)"/>
+  
+  <!-- Gradient Definition -->
+  <defs>
+    <linearGradient id="gradient2" x1="0" y1="0" x2="600" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="truckGradient2" x1="0" y1="0" x2="150" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Road -->
+  <rect x="0" y="300" width="600" height="100" fill="#1f2937" opacity="0.2"/>
+  <rect x="0" y="350" width="600" height="3" fill="#fbbf24"/>
+  <rect x="0" y="347" width="600" height="3" fill="#fbbf24" opacity="0.3"/>
+  
+  <!-- Multiple Trucks -->
+  <g transform="translate(50, 180)">
+    <!-- Truck 1 -->
+    <rect x="0" y="50" width="140" height="50" rx="6" fill="url(#truckGradient2)"/>
+    <rect x="15" y="30" width="80" height="35" rx="5" fill="url(#truckGradient2)"/>
+    <rect x="25" y="35" width="25" height="25" rx="3" fill="#e0f2fe" opacity="0.7"/>
+    <rect x="55" y="35" width="25" height="25" rx="3" fill="#e0f2fe" opacity="0.7"/>
+    <circle cx="30" cy="100" r="15" fill="#1f2937"/>
+    <circle cx="30" cy="100" r="9" fill="#4b5563"/>
+    <circle cx="120" cy="100" r="15" fill="#1f2937"/>
+    <circle cx="120" cy="100" r="9" fill="#4b5563"/>
+  </g>
+  
+  <g transform="translate(250, 200)">
+    <!-- Truck 2 -->
+    <rect x="0" y="50" width="140" height="50" rx="6" fill="url(#truckGradient2)"/>
+    <rect x="15" y="30" width="80" height="35" rx="5" fill="url(#truckGradient2)"/>
+    <rect x="25" y="35" width="25" height="25" rx="3" fill="#e0f2fe" opacity="0.7"/>
+    <rect x="55" y="35" width="25" height="25" rx="3" fill="#e0f2fe" opacity="0.7"/>
+    <circle cx="30" cy="100" r="15" fill="#1f2937"/>
+    <circle cx="30" cy="100" r="9" fill="#4b5563"/>
+    <circle cx="120" cy="100" r="15" fill="#1f2937"/>
+    <circle cx="120" cy="100" r="9" fill="#4b5563"/>
+  </g>
+  
+  <g transform="translate(450, 190)">
+    <!-- Truck 3 -->
+    <rect x="0" y="50" width="140" height="50" rx="6" fill="url(#truckGradient2)"/>
+    <rect x="15" y="30" width="80" height="35" rx="5" fill="url(#truckGradient2)"/>
+    <rect x="25" y="35" width="25" height="25" rx="3" fill="#e0f2fe" opacity="0.7"/>
+    <rect x="55" y="35" width="25" height="25" rx="3" fill="#e0f2fe" opacity="0.7"/>
+    <circle cx="30" cy="100" r="15" fill="#1f2937"/>
+    <circle cx="30" cy="100" r="9" fill="#4b5563"/>
+    <circle cx="120" cy="100" r="15" fill="#1f2937"/>
+    <circle cx="120" cy="100" r="9" fill="#4b5563"/>
+  </g>
+  
+  <!-- Fleet Management Icons -->
+  <g opacity="0.15">
+    <!-- Dashboard/Chart -->
+    <rect x="80" y="60" width="80" height="60" rx="8" fill="#10b981"/>
+    <rect x="90" y="70" width="60" height="40" fill="#ffffff" opacity="0.2"/>
+    <line x1="100" y1="90" x2="130" y2="70" stroke="#ffffff" stroke-width="2" opacity="0.3"/>
+    <line x1="100" y1="90" x2="130" y2="100" stroke="#ffffff" stroke-width="2" opacity="0.3"/>
+    
+    <!-- GPS/Map -->
+    <circle cx="450" cy="80" r="40" fill="#10b981"/>
+    <path d="M450 40 L450 80 L420 110 L450 80 L480 110 Z" fill="#ffffff" opacity="0.3"/>
+  </g>
+  
+  <!-- Connection Lines -->
+  <line x1="120" y1="230" x2="320" y2="250" stroke="#10b981" stroke-width="2" opacity="0.2" stroke-dasharray="5,5"/>
+  <line x1="320" y1="250" x2="520" y2="240" stroke="#10b981" stroke-width="2" opacity="0.2" stroke-dasharray="5,5"/>
+  
+  <!-- Decorative Elements -->
+  <circle cx="30" cy="50" r="4" fill="#10b981" opacity="0.3"/>
+  <circle cx="570" cy="120" r="5" fill="#10b981" opacity="0.3"/>
+  <circle cx="100" cy="360" r="3" fill="#10b981" opacity="0.3"/>
+  <circle cx="500" cy="360" r="4" fill="#10b981" opacity="0.3"/>
+</svg>
+

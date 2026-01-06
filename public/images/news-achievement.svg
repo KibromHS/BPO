@@ -1,0 +1,103 @@
+<svg width="600" height="400" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="600" height="400" fill="url(#gradient4)"/>
+  
+  <!-- Gradient Definition -->
+  <defs>
+    <linearGradient id="gradient4" x1="0" y1="0" x2="600" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="trophyGradient" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <radialGradient id="starGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Central Trophy/Award -->
+  <g transform="translate(200, 80)">
+    <!-- Trophy Base -->
+    <rect x="60" y="200" width="80" height="20" rx="10" fill="url(#trophyGradient)"/>
+    <rect x="70" y="190" width="60" height="15" rx="5" fill="url(#trophyGradient)"/>
+    
+    <!-- Trophy Cup -->
+    <path d="M80 50 L120 50 L125 180 L75 180 Z" fill="url(#trophyGradient)"/>
+    <path d="M85 60 L115 60 L118 170 L82 170 Z" fill="#fef3c7" opacity="0.3"/>
+    
+    <!-- Trophy Handles -->
+    <path d="M80 50 Q60 60 60 100 Q60 120 80 130" stroke="url(#trophyGradient)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M120 50 Q140 60 140 100 Q140 120 120 130" stroke="url(#trophyGradient)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    
+    <!-- Trophy Top -->
+    <circle cx="100" cy="50" r="25" fill="url(#trophyGradient)"/>
+    <circle cx="100" cy="50" r="15" fill="#fef3c7" opacity="0.4"/>
+  </g>
+  
+  <!-- Stars -->
+  <g transform="translate(100, 100)">
+    <path d="M0 20 L6 6 L20 6 L10 0 L6 -6 L0 -20 L-6 -6 L-10 0 L-20 6 L-6 6 Z" fill="url(#starGradient)" opacity="0.8"/>
+  </g>
+  
+  <g transform="translate(480, 120)">
+    <path d="M0 20 L6 6 L20 6 L10 0 L6 -6 L0 -20 L-6 -6 L-10 0 L-20 6 L-6 6 Z" fill="url(#starGradient)" opacity="0.8"/>
+  </g>
+  
+  <g transform="translate(150, 280)">
+    <path d="M0 15 L5 5 L15 5 L7.5 0 L5 -5 L0 -15 L-5 -5 L-7.5 0 L-15 5 L-5 5 Z" fill="url(#starGradient)" opacity="0.7"/>
+  </g>
+  
+  <g transform="translate(450, 280)">
+    <path d="M0 15 L5 5 L15 5 L7.5 0 L5 -5 L0 -15 L-5 -5 L-7.5 0 L-15 5 L-5 5 Z" fill="url(#starGradient)" opacity="0.7"/>
+  </g>
+  
+  <!-- Badge/Medal -->
+  <g transform="translate(80, 200)">
+    <circle cx="0" cy="0" r="35" fill="url(#trophyGradient)" opacity="0.8"/>
+    <circle cx="0" cy="0" r="25" fill="#ffffff" opacity="0.2"/>
+    <path d="M0 -15 L5 -5 L15 -5 L8 2 L10 12 L0 7 L-10 12 L-8 2 L-15 -5 L-5 -5 Z" fill="#fef3c7" opacity="0.9"/>
+  </g>
+  
+  <!-- Certificate/Document -->
+  <g transform="translate(450, 200)">
+    <rect x="0" y="0" width="80" height="100" rx="4" fill="#ffffff" opacity="0.9"/>
+    <rect x="5" y="5" width="70" height="90" fill="url(#gradient4)" opacity="0.1"/>
+    
+    <!-- Decorative Border -->
+    <rect x="10" y="10" width="60" height="80" rx="2" fill="none" stroke="url(#trophyGradient)" stroke-width="2" opacity="0.5"/>
+    
+    <!-- Text Lines -->
+    <line x1="20" y1="30" x2="60" y2="30" stroke="url(#trophyGradient)" stroke-width="2" opacity="0.4"/>
+    <line x1="20" y1="45" x2="55" y2="45" stroke="url(#trophyGradient)" stroke-width="2" opacity="0.4"/>
+    <line x1="20" y1="60" x2="60" y2="60" stroke="url(#trophyGradient)" stroke-width="2" opacity="0.4"/>
+    
+    <!-- Seal/Stamp -->
+    <circle cx="50" cy="75" r="12" fill="none" stroke="url(#trophyGradient)" stroke-width="2" opacity="0.6"/>
+    <path d="M50 63 L52 67 L56 67 L53 70 L54 74 L50 71 L46 74 L47 70 L44 67 L48 67 Z" fill="url(#trophyGradient)" opacity="0.6"/>
+  </g>
+  
+  <!-- Checkmark Success -->
+  <g transform="translate(300, 320)">
+    <circle cx="0" cy="0" r="30" fill="#10b981" opacity="0.8"/>
+    <path d="M-10 -5 L-5 0 L10 -15" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M-5 0 L10 -15" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  
+  <!-- Decorative Elements -->
+  <circle cx="50" cy="50" r="6" fill="#fbbf24" opacity="0.4"/>
+  <circle cx="550" cy="80" r="7" fill="#fbbf24" opacity="0.4"/>
+  <circle cx="70" cy="350" r="5" fill="#10b981" opacity="0.4"/>
+  <circle cx="530" cy="350" r="6" fill="#10b981" opacity="0.4"/>
+  
+  <!-- Sparkles -->
+  <g opacity="0.6">
+    <circle cx="120" cy="60" r="2" fill="#fbbf24"/>
+    <circle cx="480" cy="60" r="2" fill="#fbbf24"/>
+    <circle cx="200" cy="300" r="2" fill="#fbbf24"/>
+    <circle cx="400" cy="300" r="2" fill="#fbbf24"/>
+  </g>
+</svg>
+

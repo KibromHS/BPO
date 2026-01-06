@@ -6,7 +6,20 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import { ArrowLeft, Calendar, Clock, User, Search, Filter } from "lucide-react";
+import Image from "next/image";
+import { ArrowLeft, Calendar, Clock, User, Search, Filter, Truck } from "lucide-react";
+
+// Helper function to get default news image based on category
+const getDefaultNewsImage = (category: string): string => {
+  const categoryMap: Record<string, string> = {
+    "Company News": "/images/news-dispatch.svg",
+    "Product Update": "/images/news-update.svg",
+    "Achievement": "/images/news-achievement.svg",
+    "Partnership": "/images/news-fleet.svg",
+    "Financial": "/images/news-operations.svg",
+  };
+  return categoryMap[category] || "/images/news-dispatch.svg";
+};
 
 // Geometric Components
 const GeometricDiamond = ({ className = "", size = "w-16 h-16" }) => (
@@ -311,14 +324,13 @@ export default function NewsPage() {
 
               <Card className="overflow-hidden hover:shadow-xl transition-all duration-300 border-2 border-emerald-500/20">
                 <div className="grid lg:grid-cols-2 gap-0">
-                  <div className="relative">
-                    <img
-                      src={
-                        featuredArticle.image ||
-                        "/placeholder.svg?height=400&width=600"
-                      }
+                  <div className="relative h-64 lg:h-full bg-slate-200 dark:bg-slate-700">
+                    <Image
+                      src={featuredArticle.image || getDefaultNewsImage(featuredArticle.category)}
                       alt={featuredArticle.title}
-                      className="w-full h-64 lg:h-full object-cover"
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
                     />
                     <div className="absolute top-4 left-4">
                       <Badge variant="secondary">
@@ -399,14 +411,13 @@ export default function NewsPage() {
                   <Card className="h-full hover:shadow-xl transition-all duration-300 border-2 hover:border-emerald-500/20 relative overflow-hidden">
                     <div className="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
                     <CardContent className="p-0">
-                      <div className="relative">
-                        <img
-                          src={
-                            article.image ||
-                            "/placeholder.svg?height=200&width=300"
-                          }
+                      <div className="relative h-48 bg-slate-200 dark:bg-slate-700">
+                        <Image
+                          src={article.image || getDefaultNewsImage(article.category)}
                           alt={article.title}
-                          className="w-full h-48 object-cover"
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         />
                         <div className="absolute top-4 left-4">
                           <Badge variant="secondary" className="text-xs">

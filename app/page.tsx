@@ -35,6 +35,12 @@ import {
   User,
   LogOut,
   LayoutDashboard,
+  Truck,
+  FileText,
+  BarChart3,
+  Star,
+  CheckCircle2,
+  ArrowRightCircle,
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
@@ -314,68 +320,151 @@ interface Job {
 
 const services = [
   {
-    icon: Users,
-    title: "Human Resources",
+    icon: Truck,
+    title: "Dispatch & Load Management",
     description:
-      "Complete HR solutions including recruitment, payroll, and employee management.",
+      "Professional dispatch management and load coordination to keep your fleet moving efficiently.",
     features: [
-      "Talent Acquisition",
-      "Payroll Processing",
-      "Performance Management",
+      "Load sourcing and booking",
+      "Rate negotiation based on market data",
+      "Daily load planning",
+      "Driver communication and coordination",
+      "Track & trace support",
     ],
-    href: "/services/human-resources",
+    href: "/services/dispatch",
   },
   {
-    icon: TrendingUp,
-    title: "Financial Services",
+    icon: FileText,
+    title: "Back-Office Support",
     description:
-      "Comprehensive financial management and accounting solutions for your business.",
-    features: ["Bookkeeping", "Tax Preparation", "Financial Analysis"],
-    href: "/services/finance-accounting",
-  },
-  {
-    icon: Globe,
-    title: "Digital Marketing",
-    description:
-      "Strategic digital marketing campaigns to grow your online presence.",
-    features: ["SEO Optimization", "Social Media", "Content Marketing"],
-    href: "/services/digital-marketing",
-  },
-  {
-    icon: Shield,
-    title: "IT Support",
-    description:
-      "24/7 technical support and IT infrastructure management services.",
-    features: ["Help Desk", "System Maintenance", "Cybersecurity"],
-    href: "/services/it-services",
-  },
-  {
-    icon: Zap,
-    title: "Process Automation",
-    description:
-      "Streamline your operations with cutting-edge automation solutions.",
+      "Complete administrative support to handle all your paperwork and invoicing needs.",
     features: [
-      "Workflow Design",
-      "System Integration",
-      "Efficiency Optimization",
+      "POD collection and verification",
+      "Invoice creation and submission",
+      "Broker follow-ups",
+      "Payment tracking",
+      "Detention & TONU requests",
     ],
-    href: "/services/process-automation",
+    href: "/services/back-office",
   },
   {
-    icon: Target,
-    title: "Business Consulting",
+    icon: BarChart3,
+    title: "Fleet Operations Support",
     description:
-      "Strategic consulting to help your business reach its full potential.",
-    features: ["Strategy Development", "Market Analysis", "Growth Planning"],
-    href: "/services/business-consulting",
+      "Strategic operations support to optimize your fleet's performance and revenue.",
+    features: [
+      "Lane and revenue optimization",
+      "Weekly performance summaries",
+      "Operational consistency and accountability",
+    ],
+    href: "/services/fleet-operations",
   },
 ];
 
 const stats = [
-  { number: "50+", label: "Clients Served" },
-  { number: "98%", label: "Client Satisfaction" },
-  { number: "24/7", label: "Support Available" },
-  { number: "2+", label: "Years Experience" },
+  { number: "Month-to-month", label: "No long-term contracts" },
+  { number: "2-15", label: "Trucks per fleet" },
+  { number: "6+", label: "Months active authority" },
+  { number: "U.S.", label: "Nationwide coverage" },
+];
+
+const servicePackages = [
+  {
+    name: "Core Dispatch",
+    price: "Contact us",
+    description: "Professional dispatch management and load coordination.",
+    features: [
+      "Load sourcing and booking",
+      "Rate negotiation",
+      "Daily load planning",
+      "Driver communication",
+    ],
+    popular: false,
+  },
+  {
+    name: "Dispatch + Back Office",
+    price: "Contact us / month",
+    description: "Our most popular package. Includes dispatch plus full invoicing and broker follow-ups.",
+    features: [
+      "Everything in Core Dispatch",
+      "POD collection and verification",
+      "Invoice creation and submission",
+      "Broker follow-ups",
+      "Payment tracking",
+    ],
+    popular: true,
+  },
+  {
+    name: "Full Fleet Operations",
+    price: "Contact us",
+    description: "End-to-end operational support for growing fleets.",
+    features: [
+      "Everything in Dispatch + Back Office",
+      "Lane and revenue optimization",
+      "Weekly performance summaries",
+      "Operational consistency",
+    ],
+    popular: false,
+  },
+];
+
+const whyMJDAT = [
+  {
+    icon: Users,
+    title: "Dispatcher-to-truck limits",
+    description: "Quality over volume - we maintain proper ratios",
+  },
+  {
+    icon: Target,
+    title: "SOP-driven workflows",
+    description: "Structured processes for consistent operations",
+  },
+  {
+    icon: Shield,
+    title: "Back-office accountability",
+    description: "We handle paperwork with precision and follow-through",
+  },
+  {
+    icon: Clock,
+    title: "U.S.-aligned working hours",
+    description: "Available when you need us, during your business hours",
+  },
+  {
+    icon: MessageCircle,
+    title: "Clear, professional communication",
+    description: "Transparent updates and regular check-ins",
+  },
+];
+
+const whatToExpect = [
+  "Improved weekly revenue consistency",
+  "Reduced deadhead",
+  "Faster invoicing cycles",
+  "Fewer operational issues",
+  "Less administrative stress",
+];
+
+const howItWorks = [
+  {
+    step: "1️⃣",
+    title: "Schedule a discovery call",
+    description: "Let's discuss your fleet's needs and operations",
+  },
+  {
+    step: "2️⃣",
+    title: "We review your lanes and operation",
+    description: "We analyze your current setup and identify opportunities",
+  },
+  {
+    step: "3️⃣",
+    title: "Select a service package",
+    description: "Choose the package that best fits your fleet size and needs",
+  },
+  {
+    step: "4️⃣",
+    title: "Onboard and go live immediately",
+    description: "Quick setup process to get you operational right away",
+  },
 ];
 
 const testimonials = [
@@ -404,6 +493,18 @@ const testimonials = [
     rating: 5,
   },
 ];
+
+// Helper function to get default news image based on category
+const getDefaultNewsImage = (category: string): string => {
+  const categoryMap: Record<string, string> = {
+    "Company News": "/images/news-dispatch.svg",
+    "Product Update": "/images/news-update.svg",
+    "Achievement": "/images/news-achievement.svg",
+    "Partnership": "/images/news-fleet.svg",
+    "Financial": "/images/news-operations.svg",
+  };
+  return categoryMap[category] || "/images/news-dispatch.svg";
+};
 
 export default function HomePage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -547,7 +648,6 @@ export default function HomePage() {
             "We're excited to announce our expansion into new markets, bringing our BPO expertise to more businesses across the region.",
           date: "2024-01-15",
           category: "Company News",
-          image: "/placeholder.svg?height=200&width=300",
         },
         {
           id: "2",
@@ -556,7 +656,6 @@ export default function HomePage() {
             "Introducing our latest AI-driven customer support tools that enhance efficiency and customer satisfaction.",
           date: "2024-01-10",
           category: "Product Update",
-          image: "/placeholder.svg?height=200&width=300",
         },
         {
           id: "3",
@@ -565,7 +664,6 @@ export default function HomePage() {
             "Our commitment to data security and information management has been recognized with this prestigious certification.",
           date: "2024-01-05",
           category: "Achievement",
-          image: "/placeholder.svg?height=200&width=300",
         },
       ]);
       setJobs([
@@ -929,7 +1027,7 @@ export default function HomePage() {
             transition={{ duration: 0.8 }}
           >
             <Badge className="mb-6 bg-emerald-500/20 text-emerald-600 border-emerald-500/30">
-              Business Process Outsourcing Excellence
+              Professional Dispatch & Fleet Operations Support
             </Badge>
             <motion.div
               className="flex items-center justify-center mb-8"
@@ -974,22 +1072,41 @@ export default function HomePage() {
               </div>
             </motion.div>
             <motion.p
-              className="text-lg sm:text-xl md:text-2xl text-slate-600 dark:text-gray-300 mb-8 max-w-2xl md:max-w-4xl mx-auto leading-relaxed"
+              className="text-lg sm:text-xl md:text-2xl text-slate-600 dark:text-gray-300 mb-4 max-w-2xl md:max-w-4xl mx-auto leading-relaxed font-semibold"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              MJDAT Solutions is a premier Business Process Outsourcing (BPO)
-              company dedicated to empowering businesses and driving efficiency
-              in their respective industries. Our vision is to become one of the
-              largest BPO providers in East Africa. By leveraging our expertise
-              in customer support, freight management, administrative services,
-              and innovative solutions, we aim to optimize operations, reduce
-              costs, and enhance customer satisfaction for our partners. This
-              proposal outlines how our services address the specific needs of
-              logistics carriers and business owners providing a comprehensive
-              360° solution for growth and efficiency.
+              We don't just book loads.
             </motion.p>
+            <motion.p
+              className="text-lg sm:text-xl md:text-2xl text-slate-600 dark:text-gray-300 mb-4 max-w-2xl md:max-w-4xl mx-auto leading-relaxed font-semibold"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+            >
+              We operate your fleet.
+            </motion.p>
+            <motion.p
+              className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-gray-300 mb-8 max-w-2xl md:max-w-4xl mx-auto leading-relaxed"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+            >
+              MJDAT provides structured dispatch and back-office services for owner-operators and small
+              fleets across the United States. Our role is simple: maximize consistency, reduce operational
+              stress, and bring discipline to fleet operations.
+            </motion.p>
+            <motion.div
+              className="mb-8"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.7 }}
+            >
+              <Badge className="bg-emerald-500/20 text-emerald-600 border-emerald-500/30 text-base px-4 py-2">
+                👉 Month-to-month. No long-term contracts.
+              </Badge>
+            </motion.div>
             <motion.div
               className="flex flex-col sm:flex-row gap-4 justify-center"
               initial={{ opacity: 0, y: 30 }}
@@ -1000,30 +1117,30 @@ export default function HomePage() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Link href="/contact">
+                <a href="mailto:dispatch@mjdatsolutions.com?subject=Discovery Call Request">
                   <Button
                     size="lg"
                     className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 text-lg shadow-lg hover:shadow-emerald-500/25"
                   >
-                    Start Your Journey
+                    📞 Schedule a discovery call
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
-                </Link>
+                </a>
               </motion.div>
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Link href="/about">
+                <a href="mailto:dispatch@mjdatsolutions.com">
                   <Button
                     size="lg"
                     variant="outline"
                     className="border-emerald-500 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950 px-8 py-4 text-lg bg-transparent"
                   >
-                    Learn More
-                    <ChevronDown className="ml-2 h-5 w-5" />
+                    📧 dispatch@mjdatsolutions.com
+                    <Mail className="ml-2 h-5 w-5" />
                   </Button>
-                </Link>
+                </a>
               </motion.div>
             </motion.div>
           </motion.div>
@@ -1068,6 +1185,68 @@ export default function HomePage() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+      {/* Who We Work With Section */}
+      <section className="py-20 relative">
+        <GeometricAccent className="left-0 top-20" />
+        <div className="container mx-auto px-4">
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="flex items-center justify-center mb-6">
+              <div className="w-1 h-12 bg-emerald-500 mr-4"></div>
+              <Badge className="bg-emerald-500/20 text-emerald-600 border-emerald-500/30">
+                Our Focus
+              </Badge>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              WHO WE WORK WITH
+            </h2>
+            <p className="text-xl text-slate-600 dark:text-gray-300 max-w-3xl mx-auto mb-8">
+              We specialize in supporting:
+            </p>
+          </motion.div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+            {[
+              { icon: Users, title: "Owner-operators", description: "Individual truck owners" },
+              { icon: Truck, title: "Small fleets", description: "2–15 trucks" },
+              { icon: Globe, title: "Dry van & reefer", description: "Operations" },
+              { icon: Award, title: "Active U.S. authorities", description: "6+ months" },
+            ].map((item, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                whileHover={{ y: -5 }}
+              >
+                <Card className="h-full hover:shadow-xl transition-all duration-300 border-2 hover:border-emerald-500/20 relative overflow-hidden text-center">
+                  <div className="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
+                  <CardContent className="p-6">
+                    <div className="w-16 h-16 bg-emerald-500/20 rounded-lg flex items-center justify-center mx-auto mb-4">
+                      <item.icon className="h-8 w-8 text-emerald-500" />
+                    </div>
+                    <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
+                    <p className="text-sm text-muted-foreground">{item.description}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+          <motion.div
+            className="text-center mt-12"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <p className="text-lg text-slate-600 dark:text-gray-300 max-w-3xl mx-auto">
+              If you're tired of inconsistent dispatch, poor communication, and chasing paperwork — MJDAT is built for you.
+            </p>
+          </motion.div>
         </div>
       </section>
       {/* News Section with API Data */}
@@ -1125,15 +1304,25 @@ export default function HomePage() {
                   <Card className="h-full hover:shadow-xl transition-all duration-300 border-2 hover:border-emerald-500/20 relative overflow-hidden">
                     <div className="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
                     <CardContent className="p-0">
-                      <img
-                        src={
-                          article.image ||
-                          "/placeholder.svg?height=200&width=300" ||
-                          "/placeholder.svg"
-                        }
-                        alt={article.title}
-                        className="w-full h-48 object-cover"
-                      />
+                      <div className="w-full h-48 bg-slate-200 dark:bg-slate-700 relative overflow-hidden">
+                        {article.image ? (
+                          <Image
+                            src={article.image}
+                            alt={article.title}
+                            fill
+                            className="object-cover"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          />
+                        ) : (
+                          <Image
+                            src={getDefaultNewsImage(article.category)}
+                            alt={article.title}
+                            fill
+                            className="object-cover"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          />
+                        )}
+                      </div>
                       <div className="p-6">
                         <div className="flex items-center justify-between mb-3">
                           <Badge variant="secondary" className="text-xs">
@@ -1197,11 +1386,13 @@ export default function HomePage() {
               </Badge>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Comprehensive Business Solutions
+              WHAT WE DO
             </h2>
+            <p className="text-xl text-slate-600 dark:text-gray-300 max-w-3xl mx-auto mb-4">
+              You focus on driving and growing your fleet.
+            </p>
             <p className="text-xl text-slate-600 dark:text-gray-300 max-w-3xl mx-auto">
-              From HR management to digital marketing, we provide end-to-end
-              outsourcing solutions tailored to your business needs.
+              We handle the operations.
             </p>
           </motion.div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -1243,17 +1434,233 @@ export default function HomePage() {
               </motion.div>
             ))}
           </div>
-          <div className="text-center mt-12">
-            <Link href="/services">
-              <Button className="bg-emerald-500 hover:bg-emerald-600">
-                View All Services
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </Link>
-          </div>
         </div>
         <div className="absolute right-0 top-1/2 transform -translate-y-1/2 opacity-5">
           <HexagonalRings className="w-96 h-64 text-emerald-500" />
+        </div>
+      </section>
+      {/* Service Packages Section */}
+      <section className="py-20 bg-transparent relative">
+        <GeometricAccent className="left-0 top-20" />
+        <div className="container mx-auto px-4">
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="flex items-center justify-center mb-6">
+              <div className="w-1 h-12 bg-emerald-500 mr-4"></div>
+              <Badge className="bg-emerald-500/20 text-emerald-600 border-emerald-500/30">
+                Our Service Packages
+              </Badge>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              OUR SERVICE PACKAGES
+            </h2>
+          </motion.div>
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {servicePackages.map((pkg, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                whileHover={{ y: -10 }}
+              >
+                <Card className={`h-full hover:shadow-xl transition-all duration-300 border-2 relative overflow-hidden ${pkg.popular ? 'border-emerald-500 border-4' : 'hover:border-emerald-500/20'}`}>
+                  {pkg.popular && (
+                    <div className="absolute top-0 right-0 bg-emerald-500 text-white px-4 py-1 text-sm font-semibold">
+                      ⭐ Most Popular
+                    </div>
+                  )}
+                  <div className="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
+                  <CardContent className="p-8">
+                    <h3 className="text-2xl font-bold mb-2">{pkg.name}</h3>
+                    <div className="text-3xl font-bold text-emerald-500 mb-4">{pkg.price}</div>
+                    <p className="text-muted-foreground mb-6">{pkg.description}</p>
+                    <ul className="space-y-3 mb-8">
+                      {pkg.features.map((feature, idx) => (
+                        <li key={idx} className="flex items-start">
+                          <CheckCircle className="h-5 w-5 text-emerald-500 mr-2 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="space-y-2 mb-6">
+                      <div className="flex items-center text-sm text-emerald-600">
+                        <CheckCircle2 className="h-4 w-4 mr-2" />
+                        Month-to-month
+                      </div>
+                      <div className="flex items-center text-sm text-emerald-600">
+                        <CheckCircle2 className="h-4 w-4 mr-2" />
+                        No long-term contracts
+                      </div>
+                      <div className="flex items-center text-sm text-emerald-600">
+                        <CheckCircle2 className="h-4 w-4 mr-2" />
+                        Scales with your fleet
+                      </div>
+                    </div>
+                    <a href="mailto:dispatch@mjdatsolutions.com?subject=Service Package Inquiry">
+                      <Button className="w-full bg-emerald-500 hover:bg-emerald-600">
+                        Contact us
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </a>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+      {/* Why MJDAT Section */}
+      <section className="py-20 bg-transparent relative">
+        <GeometricAccent className="left-0 top-20" />
+        <div className="container mx-auto px-4">
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="flex items-center justify-center mb-6">
+              <div className="w-1 h-12 bg-emerald-500 mr-4"></div>
+              <Badge className="bg-emerald-500/20 text-emerald-600 border-emerald-500/30">
+                What Makes Us Different
+              </Badge>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+              WHY MJDAT
+            </h2>
+            <p className="text-xl text-slate-600 dark:text-gray-300 max-w-3xl mx-auto mb-2">
+              Most dispatch services focus only on booking loads.
+            </p>
+            <p className="text-xl text-slate-600 dark:text-gray-300 max-w-3xl mx-auto font-semibold">
+              MJDAT focuses on operating your business.
+            </p>
+            <p className="text-lg text-slate-600 dark:text-gray-300 max-w-3xl mx-auto mt-4">
+              We operate like an internal logistics department — not a freelance dispatcher.
+            </p>
+          </motion.div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {whyMJDAT.map((item, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                whileHover={{ y: -5 }}
+              >
+                <Card className="h-full hover:shadow-xl transition-all duration-300 border-2 hover:border-emerald-500/20 relative overflow-hidden">
+                  <div className="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
+                  <CardContent className="p-6">
+                    <div className="w-12 h-12 bg-emerald-500/20 rounded-lg flex items-center justify-center mb-4">
+                      <item.icon className="h-6 w-6 text-emerald-500" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-3">{item.title}</h3>
+                    <p className="text-muted-foreground">{item.description}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+      {/* What to Expect Section */}
+      <section className="py-20 bg-transparent relative">
+        <GeometricAccent className="left-0 top-20" />
+        <div className="container mx-auto px-4">
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="flex items-center justify-center mb-6">
+              <div className="w-1 h-12 bg-emerald-500 mr-4"></div>
+              <Badge className="bg-emerald-500/20 text-emerald-600 border-emerald-500/30">
+                Client Benefits
+              </Badge>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              WHAT TO EXPECT
+            </h2>
+            <p className="text-xl text-slate-600 dark:text-gray-300 max-w-3xl mx-auto mb-4">
+              Our clients typically experience:
+            </p>
+          </motion.div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto mb-12">
+            {whatToExpect.map((item, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+              >
+                <Card className="hover:shadow-lg transition-all duration-300 border-2 hover:border-emerald-500/20">
+                  <CardContent className="p-6">
+                    <div className="flex items-center">
+                      <CheckCircle className="h-6 w-6 text-emerald-500 mr-3 flex-shrink-0" />
+                      <span className="text-lg">{item}</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+          <motion.div
+            className="text-center"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <p className="text-xl font-semibold mb-2">No hype.</p>
+            <p className="text-xl font-semibold mb-2">No unrealistic promises.</p>
+            <p className="text-xl font-semibold">Just structured execution.</p>
+          </motion.div>
+        </div>
+      </section>
+      {/* How It Works Section */}
+      <section className="py-20 bg-transparent relative">
+        <GeometricAccent className="left-0 top-20" />
+        <div className="container mx-auto px-4">
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="flex items-center justify-center mb-6">
+              <div className="w-1 h-12 bg-emerald-500 mr-4"></div>
+              <Badge className="bg-emerald-500/20 text-emerald-600 border-emerald-500/30">
+                Getting Started
+              </Badge>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              HOW IT WORKS
+            </h2>
+          </motion.div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+            {howItWorks.map((step, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                whileHover={{ y: -5 }}
+              >
+                <Card className="h-full hover:shadow-xl transition-all duration-300 border-2 hover:border-emerald-500/20 relative overflow-hidden text-center">
+                  <div className="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
+                  <CardContent className="p-6">
+                    <div className="text-4xl mb-4">{step.step}</div>
+                    <h3 className="text-xl font-semibold mb-3">{step.title}</h3>
+                    <p className="text-muted-foreground text-sm">{step.description}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
       {/* Careers Section with API Data */}
@@ -1414,40 +1821,44 @@ export default function HomePage() {
                 </Badge>
               </div>
               <h2 className="text-4xl md:text-5xl font-bold mb-6">
-                Your Trusted Business Partner
+                ABOUT MJDAT
               </h2>
               <p className="text-lg text-slate-600 dark:text-gray-300 mb-6 leading-relaxed">
-                MJDAT Solutions was founded with the mission to transform how
-                businesses operate by providing tailored, efficient, and
-                innovative BPO solutions. With a team of experts from diverse
-                industries, we bring a wealth of knowledge, fresh perspectives,
-                and a problem-solving mindset to every challenge.
-              </p>
-              <p className="text-lg text-slate-600 dark:text-gray-300 mb-6 leading-relaxed">
-                Our services are designed to reduce operational burdens, improve
-                performance, and ensure compliance, all while allowing our
-                partners to focus on their core competencies.
+                MJDAT is a logistics support and dispatch services company built to bring discipline, structure,
+                and accountability to small fleet operations.
               </p>
               <div className="space-y-4 mb-8">
-                <div className="flex items-center">
-                  <Award className="h-5 w-5 text-emerald-500 mr-3" />
-                  <span>ISO 9001:2015 Certified</span>
+                <div className="flex items-start">
+                  <X className="h-5 w-5 text-red-500 mr-3 mt-0.5" />
+                  <div>
+                    <span className="font-semibold">We are not a freight broker.</span>
+                  </div>
                 </div>
-                <div className="flex items-center">
-                  <Shield className="h-5 w-5 text-emerald-500 mr-3" />
-                  <span>Data Security Compliant</span>
+                <div className="flex items-start">
+                  <X className="h-5 w-5 text-red-500 mr-3 mt-0.5" />
+                  <div>
+                    <span className="font-semibold">We do not guarantee rates.</span>
+                  </div>
                 </div>
-                <div className="flex items-center">
-                  <Users className="h-5 w-5 text-emerald-500 mr-3" />
-                  <span>500+ Satisfied Clients</span>
+                <div className="flex items-start">
+                  <X className="h-5 w-5 text-red-500 mr-3 mt-0.5" />
+                  <div>
+                    <span className="font-semibold">We do not overbook dispatchers.</span>
+                  </div>
+                </div>
+                <div className="flex items-start mt-4">
+                  <CheckCircle className="h-5 w-5 text-emerald-500 mr-3 mt-0.5" />
+                  <div>
+                    <span className="font-semibold">We operate professionally — because your business deserves it.</span>
+                  </div>
                 </div>
               </div>
-              <Link href="/about">
+              <a href="mailto:dispatch@mjdatsolutions.com?subject=About MJDAT Inquiry">
                 <Button className="bg-emerald-500 hover:bg-emerald-600">
-                  Learn More About Us
+                  Contact Us
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
-              </Link>
+              </a>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 50 }}
@@ -1542,12 +1953,25 @@ export default function HomePage() {
           >
             <GeometricDiamond size="w-20 h-20" className="mx-auto mb-6" />
             <h2 className="text-5xl md:text-7xl font-bold mb-6">
-              Connect With Us
+              READY TO GET STARTED?
             </h2>
-            <p className="text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed">
-              Ready to transform your business? Get in touch with us through
-              your preferred communication channel.
+            <p className="text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed mb-8">
+              Let MJDAT operate your fleet — professionally.
             </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="mailto:dispatch@mjdatsolutions.com?subject=Discovery Call Request">
+                <Button size="lg" className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 text-lg">
+                  📞 Schedule a discovery call
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </a>
+              <a href="mailto:dispatch@mjdatsolutions.com">
+                <Button size="lg" variant="outline" className="border-emerald-500 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950 px-8 py-4 text-lg bg-transparent">
+                  📧 dispatch@mjdatsolutions.com
+                  <Mail className="ml-2 h-5 w-5" />
+                </Button>
+              </a>
+            </div>
           </motion.div>
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             <motion.a
@@ -1563,14 +1987,14 @@ export default function HomePage() {
               <Card className="bg-white/10 backdrop-blur-md border-white/20 hover:bg-white/20 transition-all duration-300 text-center p-8">
                 <CardContent className="p-0">
                   <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-white/30 transition-colors">
-                    <MessageCircle className="h-10 w-10" />
+                    <MessageCircle className="h-10 w-10 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4">Telegram</h3>
-                  <p className="text-black mb-6">
+                  <h3 className="text-2xl font-bold mb-4 text-white">Telegram</h3>
+                  <p className="text-white/90 mb-6">
                     Join our Telegram channel for instant updates and quick
                     communication.
                   </p>
-                  <div className="flex items-center justify-center text-black group-hover:text-black transition-colors">
+                  <div className="flex items-center justify-center text-white group-hover:text-white transition-colors">
                     <span className="mr-2">@mjdatsolutions</span>
                     <ExternalLink className="h-4 w-4" />
                   </div>
@@ -1590,14 +2014,14 @@ export default function HomePage() {
               <Card className="bg-white/10 backdrop-blur-md border-white/20 hover:bg-white/20 transition-all duration-300 text-center p-8">
                 <CardContent className="p-0">
                   <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-white/30 transition-colors">
-                    <MessageSquare className="h-10 w-10" />
+                    <MessageSquare className="h-10 w-10 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4">WhatsApp</h3>
-                  <p className="text-black mb-6">
+                  <h3 className="text-2xl font-bold mb-4 text-white">WhatsApp</h3>
+                  <p className="text-white/90 mb-6">
                     Chat with us directly on WhatsApp for immediate assistance
                     and support.
                   </p>
-                  <div className="flex items-center justify-center text-black group-hover:text-black transition-colors">
+                  <div className="flex items-center justify-center text-white group-hover:text-white transition-colors">
                     <span className="mr-2">+1 (234) 567-8900</span>
                     <ExternalLink className="h-4 w-4" />
                   </div>
@@ -1617,14 +2041,14 @@ export default function HomePage() {
               <Card className="bg-white/10 backdrop-blur-md border-white/20 hover:bg-white/20 transition-all duration-300 text-center p-8">
                 <CardContent className="p-0">
                   <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-white/30 transition-colors">
-                    <Users className="h-10 w-10" />
+                    <Users className="h-10 w-10 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4">LinkedIn</h3>
-                  <p className="text-black mb-6">
+                  <h3 className="text-2xl font-bold mb-4 text-white">LinkedIn</h3>
+                  <p className="text-white/90 mb-6">
                     Connect with us professionally on LinkedIn for business
                     networking.
                   </p>
-                  <div className="flex items-center justify-center text-black group-hover:text-black transition-colors">
+                  <div className="flex items-center justify-center text-white group-hover:text-white transition-colors">
                     <span className="mr-2">MJDAT Solutions</span>
                     <ExternalLink className="h-4 w-4" />
                   </div>
@@ -1690,7 +2114,7 @@ export default function HomePage() {
                       <div>
                         <div className="font-semibold">Email Support</div>
                         <div className="text-slate-600 dark:text-gray-300">
-                          support@mjdatsolutions.com
+                          dispatch@mjdatsolutions.com
                         </div>
                         <div className="text-sm text-slate-500 dark:text-gray-400">
                           Response within 2 hours
@@ -1753,11 +2177,13 @@ export default function HomePage() {
                 <span className="text-xl font-bold">MJDAT Solutions</span>
               </div>
               <p className="text-gray-400 mb-4">
-                Transforming businesses through comprehensive outsourcing
-                solutions and innovative BPO services.
+                Professional dispatch and fleet operations support for owner-operators and small fleets across the United States.
               </p>
-              <div className="text-sm text-emerald-400 font-semibold">
+              <div className="text-sm text-emerald-400 font-semibold mb-2">
                 www.MJDATSolutions.com
+              </div>
+              <div className="text-sm text-emerald-400">
+                dispatch@mjdatsolutions.com
               </div>
             </div>
             <div>
